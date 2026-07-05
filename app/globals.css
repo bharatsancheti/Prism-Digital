@@ -1,0 +1,179 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-display: var(--font-manrope);
+  --font-body: var(--font-inter);
+  --font-mono: var(--font-jetbrains-mono);
+  --gold: #D4AF37;
+  --gold-light: #E8C96A;
+  --gold-muted: #A8893C;
+  /* Section background palette */
+  --bg-base:    #18150F;
+  --bg-alt:     #1C1916;
+  --bg-dark:    #141210;
+  --bg-darker:  #111111;
+}
+
+/* ── Base warm-dark gradient that shows through transparent section bgs ── */
+html {
+  background-color: #14110D;
+  background-image:
+    linear-gradient(160deg, #1D1A13 0%, #17130E 45%, #111111 100%);
+  background-attachment: fixed;
+  min-height: 100%;
+}
+
+body {
+  background-color: transparent;
+  color: #f5f5f4;
+  font-family: var(--font-body);
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* ── Subtle grain / noise texture — almost invisible, adds premium depth ── */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 9998;
+  pointer-events: none;
+  opacity: 0.028;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.78' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 200px 200px;
+  background-repeat: repeat;
+}
+
+/* ── Soft vignette — darkens edges for a luxurious depth effect ── */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 9997;
+  pointer-events: none;
+  background: radial-gradient(ellipse at 50% 40%, transparent 42%, rgba(0, 0, 0, 0.38) 100%);
+}
+
+::selection {
+  background: #D4AF37;
+  color: #000;
+}
+
+::-webkit-scrollbar {
+  width: 9px;
+}
+::-webkit-scrollbar-track {
+  background: #111111;
+}
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #A8893C, #D4AF37, #E8C96A);
+  border-radius: 999px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+:focus-visible {
+  outline: 2px solid #D4AF37;
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+@layer components {
+  .container-px {
+    @apply px-6 md:px-10 lg:px-16;
+  }
+
+  .eyebrow {
+    @apply font-mono text-[11px] tracking-[0.3em] uppercase text-white/45;
+  }
+
+  .section-title {
+    @apply font-display text-[2.4rem] leading-[1.1] md:text-5xl lg:text-[3.4rem] font-extrabold tracking-tight text-white;
+  }
+
+  /* Gold gradient text — used for stats, prices, highlights */
+  .spectrum-text {
+    background: linear-gradient(90deg, #A8893C 0%, #D4AF37 40%, #E8C96A 70%, #D4AF37 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    background-size: 200% auto;
+  }
+
+  .hairline {
+    @apply border border-hairline;
+  }
+
+  .panel {
+    @apply bg-panel hairline rounded-2xl transition-all duration-500;
+  }
+
+  .panel-hover {
+    @apply panel hover:border-[rgba(212,175,55,0.45)] hover:-translate-y-1;
+  }
+
+  /* Gold border revealed on hover */
+  .spectrum-border {
+    position: relative;
+  }
+  .spectrum-border::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    padding: 1px;
+    border-radius: inherit;
+    background: linear-gradient(
+      135deg,
+      rgba(212, 175, 55, 0.5),
+      rgba(232, 201, 106, 0.55),
+      rgba(168, 137, 60, 0.45)
+    );
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    opacity: 0;
+    transition: opacity 0.4s ease;
+    pointer-events: none;
+  }
+  .spectrum-border:hover::before {
+    opacity: 1;
+  }
+
+  /* ── Primary button: Gold bg / Black text ── */
+  .btn-primary {
+    @apply relative inline-flex items-center justify-center gap-2 rounded-full px-7 py-3.5 font-display font-bold text-black bg-[#D4AF37] transition-all duration-300 hover:bg-[#E8C96A] hover:shadow-[0_0_32px_-8px_rgba(212,175,55,0.6)];
+  }
+
+  /* ── Secondary button: Transparent / Gold border / Gold text ── */
+  .btn-secondary {
+    @apply relative inline-flex items-center justify-center gap-2 rounded-full px-7 py-3.5 font-display font-semibold transition-all duration-300;
+    color: #D4AF37;
+    border: 1px solid rgba(212, 175, 55, 0.45);
+    background: transparent;
+  }
+  .btn-secondary:hover {
+    background: #D4AF37;
+    color: #000;
+    border-color: #D4AF37;
+    box-shadow: 0 0 28px -8px rgba(212, 175, 55, 0.5);
+  }
+
+  .btn-ghost {
+    @apply relative inline-flex items-center justify-center gap-2 font-display font-semibold text-white/70 transition-colors duration-300 hover:text-white;
+  }
+
+  .num-badge {
+    @apply font-mono text-xs tracking-widest text-white/40;
+  }
+}
